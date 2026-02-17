@@ -1,0 +1,22 @@
+// List of verified token contracts
+const WHITELIST = [
+  "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", // USDC
+  "0xdAC17F958D2ee523a2206206994597C13D831ec7", // USDT
+];
+
+// Known spam patterns
+const SPAM_SYMBOLS = ["claim", "airdrop", "reward", "visit"];
+
+function isSpamToken(token) {
+  if (!WHITELIST.includes(token.address.toLowerCase())) {
+    return true;
+  }
+
+  const symbol = token.symbol.toLowerCase();
+  return SPAM_SYMBOLS.some(word => symbol.includes(word));
+}
+
+// Filter wallet tokens
+function filterTokens(tokens) {
+  return tokens.filter(token => !isSpamToken(token));
+}
