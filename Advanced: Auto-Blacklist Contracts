@@ -1,0 +1,8 @@
+const BLACKLIST = new Set([
+  "0xSpamContractAddress1",
+  "0xSpamContractAddress2"
+]);
+
+function isBlacklisted(address) {
+  return BLACKLIST.has(address.toLowerCase());
+}
